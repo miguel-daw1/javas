@@ -1,0 +1,61 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+#root{
+    min-height: 100vh;
+    display: grid;
+    grid-template-areas:
+    "header header header"
+    "navegacion navegacion navegacion"
+    "lateral principal principal"
+    "pie pie pie"
+    ;
+    grid-template-rows: auto auto 1fr auto;
+}
+
+header{
+    background-color: red;
+    grid-area: header;
+}
+nav{
+    background-color: green;
+    grid-area: navegacion;
+}
+aside{
+    background-color: blue;
+    grid-area: menu lateral;
+}
+main{
+    flex:1;
+    background-color: yellow;
+    grid-area: principal;
+}
+footer{
+    background-color: thistle;
+    grid-area: pie;
+}
+
+ul{
+    display: flex;
+    gap: 1rem;
+    list-style: none;
+    justify-content: center;
+}
+ul li:hover{
+    background-color: black;
+    color: white;
+}
+@media (width<=720px){
+    #root{
+        grid-template-areas:
+        "header"
+        "navegacion"
+        "lateral"
+        "principal"
+        "pie"
+        ;
+        grid-template-rows: auto auto .5fr 1fr auto;
+    }
+}
